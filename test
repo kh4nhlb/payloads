@@ -15,12 +15,12 @@ Content-Type: application/octet-stream
 ------WebKitFormBoundary7MA4YWxk--
 
 
-POST /ServiceMobile_V02/resources/Files/downloadTmpFile HTTP/1.1
-Host: TARGET
-Cookie: JSESSIONID=<session-hop-le>
+POST http://10.30.132.82:8081/ServiceMobile_V02/resources/Files/downloadTmpFile HTTP/1.1
+Host: 10.30.132.82:8081
+Authorization: Bearer eyJhb6ci0i...
 Content-Type: application/x-www-form-urlencoded
 
-data={"fileName":"/../../webapps/ROOT/hello.jsp","filePath":"<attachment-tu-buoc-1>","storage":"<storage-tu-buoc-1>","type":"5"}
+data={"fileName":"/../../webapps/ROOT/hello.jsp","filePath":"470544/1798519917681_3c1e0c33-4e0a-44c6-b58b-f45ef0d1a424.jsp","storage":"storage_4_tmp","type":"5"}
 
 
 GET /hello.jsp HTTP/1.1
